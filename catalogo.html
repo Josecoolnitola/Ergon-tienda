@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERGON // Catálogo de Productos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- PORTAL DE INICIO DE SESIÓN -->
+  <section id="auth-gate" class="auth-gate" aria-modal="true" role="dialog" aria-label="Inicio de sesión ERGON">
+    <div class="auth-panel">
+      <div class="auth-panel-art">
+        <span class="mono-tag">ACCESS PORTAL // 2026</span>
+        <h2>ERGON<br /><em>Atelier</em></h2>
+        <p>Inicia sesión para guardar tu bolsa de compras y creaciones.</p>
+      </div>
+      <div class="auth-panel-form">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="login">INICIAR SESIÓN</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">CREAR CUENTA</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <div id="auth-name-row" class="form-field" style="display: none;">
+            <label for="auth-name">Tu Nombre o Alias</label>
+            <input type="text" id="auth-name" placeholder="Ej: David Studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-email">Correo Electrónico</label>
+            <input type="email" id="auth-email" required placeholder="tu@ergon.studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-password">Contraseña</label>
+            <input type="password" id="auth-password" required placeholder="••••••••" />
+          </div>
+          <p id="auth-error" class="auth-error"></p>
+          <button type="submit" id="auth-submit-btn" class="btn-primary btn-full">ENTRAR AL ARCHIVO</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button type="button" id="auth-guest-btn" class="btn-ghost btn-full">EXPLORAR COMO INVITADO →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ERGON<span class="brand-reg">®</span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio 3D</a>
+      <a href="catalogo.html" class="is-active">Catálogo</a>
+      <a href="studio.html">Mockup Studio</a>
+      <a href="subir.html">Subir Mis Mockups</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="user-badge-btn" class="btn-header-ghost">INICIAR SESIÓN</button>
+      <button type="button" id="open-cart-btn" class="btn-cart-pill">BOLSA [<span id="cart-count">0</span>]</button>
+    </div>
+  </header>
+
+  <nav class="mobile-quick-nav">
+    <a href="index.html">Inicio 3D</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="studio.html">Mockup Studio</a>
+    <a href="subir.html">Subir Mockups</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="mono-tag">ERGON TIENDA // ARCHIVO DE PRODUCTOS (COP)</span>
+        <h1 class="section-heading" style="margin-top: 10px;">Catálogo <em>Oficial</em></h1>
+        <p class="section-sub">
+          Todos los productos de la marca en pesos colombianos (COP), ordenados por número, categoría y precio. Pasa el cursor o pulsa ▶ Video en las piezas con video.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalog-section" style="padding-top: 48px;">
+      <div class="container">
+        <div class="section-top">
+          <div id="category-filters" class="category-filters"></div>
+
+          <div class="sort-box">
+            <label for="catalog-sort">ORDENAR:</label>
+            <select id="catalog-sort">
+              <option value="order">Orden Curado (#01 → #99)</option>
+              <option value="price-asc">Precio: Menor a Mayor (COP)</option>
+              <option value="price-desc">Precio: Mayor a Menor (COP)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <div id="catalog-load-more" style="margin-top: 32px; text-align: center;"></div>
+
+        <div class="catalog-creator-banner">
+          <div>
+            <strong>¿Quieres reemplazar estos ejemplos por tus propios mockups reales?</strong>
+            <p>Ve a la página "Subir Mis Mockups" para cargar tus imágenes, videos y precios en COP y generar tu <code>js/config.js</code>.</p>
+          </div>
+          <a href="subir.html" class="btn-primary">IR A SUBIR MIS MOCKUPS →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">ERGON®</div>
+        <p>Catálogo oficial y venta directa · Precios en COP.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio 3D</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="studio.html">Mockup Studio</a>
+        <a href="subir.html">Subir Mis Mockups</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO -->
+  <aside id="cart-drawer" class="side-drawer" aria-label="Bolsa de compras">
+    <div class="drawer-header">
+      <h3>TU BOLSA ERGON</h3>
+      <button type="button" id="close-cart-btn" class="drawer-close">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <strong id="cart-subtotal">$0 COP</strong>
+      </div>
+      <button type="button" id="cart-checkout-btn" class="btn-primary btn-full">FINALIZAR COMPRA →</button>
+    </div>
+  </aside>
+
+  <!-- MODAL VIDEO -->
+  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true">
+    <div class="video-modal-box">
+      <div class="video-modal-top">
+        <span id="video-modal-title" class="mono-tag">VIDEO</span>
+        <button type="button" id="video-modal-close" class="drawer-close">✕</button>
+      </div>
+      <video id="video-modal-player" controls playsinline></video>
+    </div>
+  </div>
+
+  <div id="ergon-toast" class="ergon-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/scroll-engine.js"></script>
+  <script src="js/catalog-cart.js"></script>
+
+  <!-- Helper para formatear montos en pesos colombianos (COP) -->
+  <script>
+    window.formatCOP = function (amount) {
+      return new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        maximumFractionDigits: 0
+      }).format(Number(amount || 0)) + ' COP';
+    };
+  </script>
+</body>
+</html>

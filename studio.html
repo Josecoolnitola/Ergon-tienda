@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERGON // Mockup Studio para Clientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- PORTAL DE INICIO DE SESIÓN -->
+  <section id="auth-gate" class="auth-gate" aria-modal="true" role="dialog" aria-label="Inicio de sesión ERGON">
+    <div class="auth-panel">
+      <div class="auth-panel-art">
+        <span class="mono-tag">ACCESS PORTAL // 2026</span>
+        <h2>ERGON<br /><em>Atelier</em></h2>
+        <p>Inicia sesión para diseñar en el Mockup Studio.</p>
+      </div>
+      <div class="auth-panel-form">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="login">INICIAR SESIÓN</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">CREAR CUENTA</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <div id="auth-name-row" class="form-field" style="display: none;">
+            <label for="auth-name">Tu Nombre o Alias</label>
+            <input type="text" id="auth-name" placeholder="Ej: David Studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-email">Correo Electrónico</label>
+            <input type="email" id="auth-email" required placeholder="tu@ergon.studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-password">Contraseña</label>
+            <input type="password" id="auth-password" required placeholder="••••••••" />
+          </div>
+          <p id="auth-error" class="auth-error"></p>
+          <button type="submit" id="auth-submit-btn" class="btn-primary btn-full">ENTRAR AL ARCHIVO</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button type="button" id="auth-guest-btn" class="btn-ghost btn-full">EXPLORAR COMO INVITADO →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ERGON<span class="brand-reg">®</span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio 3D</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="studio.html" class="is-active">Mockup Studio</a>
+      <a href="subir.html">Subir Mis Mockups</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="user-badge-btn" class="btn-header-ghost">INICIAR SESIÓN</button>
+      <button type="button" id="open-cart-btn" class="btn-cart-pill">BOLSA [<span id="cart-count">0</span>]</button>
+    </div>
+  </header>
+
+  <nav class="mobile-quick-nav">
+    <a href="index.html">Inicio 3D</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="studio.html">Mockup Studio</a>
+    <a href="subir.html">Subir Mockups</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="mono-tag">ERGON Lab ZONA DE CREACIÓN PARA CLIENTES (ESTILO MOCKUPPRO)</span>
+        <h1 class="section-heading" style="margin-top: 10px;">Mockup <em>Studio</em></h1>
+        <p class="section-sub">
+          Sube tu propio diseño o logotipo, elige una prenda base o sube la foto de tu propio mockup, ajústalo sobre el textil y descárgalo o envíalo al carrito.
+        </p>
+      </div>
+    </section>
+
+    <section id="mockup-studio" class="studio-section" style="padding-top: 48px;">
+      <div class="container">
+        <div class="studio-workspace">
+          <div class="studio-canvas-panel">
+            <canvas id="studio-canvas" width="900" height="1060"></canvas>
+            <div class="studio-canvas-hint">
+              <span>↕ Arrastra tu diseño directamente sobre el lienzo</span>
+            </div>
+          </div>
+
+          <div class="studio-controls-panel">
+            <div class="control-block">
+              <span class="control-label">1. ELIGE LA BASE DEL MOCKUP (COP)</span>
+              <div class="template-grid">
+                <button type="button" class="template-btn is-active" data-template="tote" data-price="30000">
+                  Tote Bag · $30.000
+                </button>
+                <button type="button" class="template-btn" data-template="hoodie" data-price="85000">
+                  Hoodie · $85.000
+                </button>
+                <button type="button" class="template-btn" data-template="tee" data-price="42000">
+                  Camiseta · $42.000
+                </button>
+                <label class="template-btn template-upload-btn" title="Sube una foto de tu propio mockup base" data-price="45000">
+                  + Tu Base · $45.000
+                  <input type="file" id="studio-base-input" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">2. COLOR DEL TEXTIL</span>
+              <div class="swatch-row">
+                <button type="button" class="swatch is-active" data-garment-color="#1b1b1f" style="background:#1b1b1f" title="Obsidian"></button>
+                <button type="button" class="swatch" data-garment-color="#e8e1d3" style="background:#e8e1d3" title="Bone"></button>
+                <button type="button" class="swatch" data-garment-color="#b84d2c" style="background:#b84d2c" title="Terracotta"></button>
+                <button type="button" class="swatch" data-garment-color="#3c4a3e" style="background:#3c4a3e" title="Sage"></button>
+                <button type="button" class="swatch" data-garment-color="#1f3154" style="background:#1f3154" title="Cobalt"></button>
+                <input type="color" id="studio-custom-color" value="#1b1b1f" title="Color personalizado" />
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">3. SUBE TU DISEÑO / ARTE (PNG, SVG, JPG)</span>
+              <label id="studio-dropzone" class="studio-dropzone">
+                <input type="file" id="studio-artwork-input" accept="image/*" hidden />
+                <strong>Haz clic o arrastra tu diseño aquí</strong>
+                <span>Recomendado: PNG con fondo transparente</span>
+              </label>
+            </div>
+
+            <div class="control-block sliders-block">
+              <span class="control-label">4. AJUSTES DE ESTAMPADO</span>
+
+              <label class="slider-row">
+                <span>Tamaño</span>
+                <input type="range" id="studio-scale" min="0.12" max="1.6" step="0.02" value="0.45" />
+              </label>
+              <label class="slider-row">
+                <span>Rotación</span>
+                <input type="range" id="studio-rotate" min="-180" max="180" step="1" value="0" />
+              </label>
+              <label class="slider-row">
+                <span>Opacidad</span>
+                <input type="range" id="studio-opacity" min="0.2" max="1" step="0.02" value="0.94" />
+              </label>
+              <div class="slider-row">
+                <span>Fusión en tela</span>
+                <select id="studio-blend">
+                  <option value="multiply">Multiply (Realista)</option>
+                  <option value="normal">Normal (Sólido)</option>
+                  <option value="screen">Screen (Tinta Clara)</option>
+                  <option value="overlay">Overlay (Contraste)</option>
+                </select>
+              </div>
+              <div class="studio-inline-actions">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="studio-guide-toggle" checked />
+                  Mostrar guía de impresión
+                </label>
+                <button type="button" id="studio-reset" class="btn-text">Centrar arte</button>
+              </div>
+            </div>
+
+            <div class="studio-export-actions">
+              <button type="button" id="studio-download" class="btn-outline btn-full">↓ DESCARGAR MOCKUP (PNG)</button>
+              <button type="button" id="studio-add-cart" class="btn-primary btn-full">
+                AÑADIR AL CARRITO · <span id="studio-current-price">$30.000 COP</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">ERGON®</div>
+        <p>Estudio interactivo de personalización de mockups · Precios en COP.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio 3D</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="studio.html">Mockup Studio</a>
+        <a href="subir.html">Subir Mis Mockups</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO -->
+  <aside id="cart-drawer" class="side-drawer" aria-label="Bolsa de compras">
+    <div class="drawer-header">
+      <h3>TU BOLSA ERGON</h3>
+      <button type="button" id="close-cart-btn" class="drawer-close">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <strong id="cart-subtotal">$0 COP</strong>
+      </div>
+      <button type="button" id="cart-checkout-btn" class="btn-primary btn-full">FINALIZAR COMPRA →</button>
+    </div>
+  </aside>
+
+  <div id="ergon-toast" class="ergon-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/scroll-engine.js"></script>
+  <script src="js/mockup-studio.js"></script>
+  <script src="js/catalog-cart.js"></script>
+
+  <!-- Script rápido para sincronizar el precio mostrado en el botón según la base elegida -->
+  <script>
+    document.querySelectorAll('.template-btn[data-price]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const price = Number(btn.dataset.price || 0);
+        const formatted = new Intl.NumberFormat('es-CO', {
+          style: 'currency',
+          currency: 'COP',
+          maximumFractionDigits: 0
+        }).format(price);
+        const priceLabel = document.getElementById('studio-current-price');
+        if (priceLabel) priceLabel.textContent = `${formatted} COP`;
+      });
+    });
+  </script>
+</body>
+</html>

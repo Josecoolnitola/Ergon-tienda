@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERGON // Inicio, Escultura 3D &amp; Galería Bidireccional</title>
+  <meta name="description" content="ERGON: Experiencia visual 3D interactiva al scroll, galería bidireccional, catálogo de productos y estudio de mockups." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- 1. PANTALLA DE CARGA -->
+  <div id="ergon-loader" class="ergon-loader" role="status" aria-label="Cargando ERGON">
+    <div id="loader-media-slot" class="loader-media-slot"></div>
+    <div id="loader-builtin" class="loader-builtin">
+      <svg class="loader-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="76" class="loader-ring-track" />
+        <circle cx="90" cy="90" r="76" class="loader-ring-arc" />
+        <path d="M58 112 L90 52 L122 112 Z" class="loader-prism" />
+      </svg>
+      <div class="loader-brand">ERGON</div>
+      <div class="loader-sub">ATELIER DE OBJETOS &amp; MOVIMIENTO</div>
+    </div>
+    <div class="loader-footer">
+      <span class="mono-tag">CARGANDO ARCHIVO VISUAL</span>
+      <span id="loader-percent" class="loader-percent">00%</span>
+    </div>
+  </div>
+  <!-- 2. PUERTA DE INICIO DE SESIÓN -->
+  <section id="auth-gate" class="auth-gate" aria-modal="true" role="dialog" aria-label="Inicio de sesión ERGON">
+    <div class="auth-panel">
+      <div class="auth-panel-art">
+        <span class="mono-tag">ACCESS PORTAL // 2026</span>
+        <h2>ERGON<br /><em>Atelier</em></h2>
+        <p>Inicia sesión para guardar tus diseños del Mockup Studio y explorar el archivo de productos.</p>
+        <div class="auth-art-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="auth-panel-form">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="login">INICIAR SESIÓN</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">CREAR CUENTA</button>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div id="auth-name-row" class="form-field" style="display: none;">
+            <label for="auth-name">Tu Nombre o Alias</label>
+            <input type="text" id="auth-name" placeholder="Ej: David Studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-email">Correo Electrónico</label>
+            <input type="email" id="auth-email" required placeholder="tu@ergon.studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-password">Contraseña</label>
+            <input type="password" id="auth-password" required placeholder="••••••••" />
+          </div>
+          <p id="auth-error" class="auth-error"></p>
+          <button type="submit" id="auth-submit-btn" class="btn-primary btn-full">ENTRAR AL ARCHIVO</button>
+        </form>
+
+        <div class="auth-divider"><span>o</span></div>
+        <button type="button" id="auth-guest-btn" class="btn-ghost btn-full">EXPLORAR COMO INVITADO →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. NAVEGACIÓN MULTI-PÁGINA -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ERGON<span class="brand-reg">®</span></a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html" class="is-active">Inicio 3D</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="studio.html">Mockup Studio</a>
+      <a href="subir.html">Subir Mis Mockups</a>
+    </nav>
+
+    <div class="header-actions">
+      <span id="hud-coords" class="hud-coords">Y:000% // X:0px</span>
+      <button type="button" id="user-badge-btn" class="btn-header-ghost">INICIAR SESIÓN</button>
+      <button type="button" id="open-cart-btn" class="btn-cart-pill">BOLSA [<span id="cart-count">0</span>]</button>
+    </div>
+  </header>
+
+  <nav class="mobile-quick-nav">
+    <a href="index.html">Inicio 3D</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="studio.html">Mockup Studio</a>
+    <a href="subir.html">Subir Mockups</a>
+  </nav>
+
+  <main>
+    <!-- 4. HERO + MODELO 3D INTERACTIVO AL SCROLL -->
+    <section id="hero-3d" class="hero-3d">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot-live"></span>
+            <span id="model-status-badge">ESCULTURA 3D // BRAZO &amp; BOLSO TOTE</span>
+          </div>
+
+          <h1 class="hero-title">
+            Alma Creativa<br />
+            en ti
+          </h1>
+
+          <p class="hero-lead">
+            Desliza hacia abajo o hacia los lados para animar el modelo 3D del brazo sujetando el bolso tote, recorrer la galería en movimiento cruzado y visitar el catálogo o el estudio de diseño.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="catalogo.html" class="btn-primary">VER CATÁLOGO DE PRODUCTOS →</a>
+            <a href="studio.html" class="btn-outline">CREAR EN MOCKUP STUDIO</a>
+            <a href="subir.html" class="btn-ghost-accent">+ SUBIR MIS MOCKUPS</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-frame">
+            <span class="corner-mark tl">+</span>
+            <span class="corner-mark tr">+</span>
+            <span class="corner-mark bl">+</span>
+            <span class="corner-mark br">+</span>
+            <label class="stage-upload-pill" title="Prueba tu archivo .glb aquí">
+              + PROBAR MI .GLB
+              <input type="file" id="hero-glb-input" accept=".glb,.gltf" hidden />
+            </label>
+            <canvas id="ergon-3d-canvas" aria-label="Modelo 3D interactivo de brazo sujetando bolso tote ERGON"></canvas>
+            <div class="stage-caption">
+              <span>FIG. 01 — BRAZO &amp; TOTE 3D</span>
+              <span>ROTACIÓN REACTIVA AL SCROLL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. GALERÍA BIDIRECCIONAL (ARRIBA/ABAJO E IZQUIERDA/DERECHA) -->
+    <section id="horizontal-runway" class="horizontal-runway">
+      <div class="horizontal-sticky">
+        <div class="runway-header">
+          <div>
+            <span class="mono-tag">EXHIBICIÓN BIDIRECCIONAL // Y ↔ X</span>
+            <h2 class="section-heading">Movimiento <em>Cruzado</em></h2>
+          </div>
+
+          <div class="runway-controls">
+            <span class="runway-hint">Arrastra, usa trackpad ↔ o haz scroll ↓</span>
+            <button type="button" id="pan-left" class="pan-btn" aria-label="Mover galería a la izquierda">←</button>
+            <button type="button" id="pan-right" class="pan-btn" aria-label="Mover galería a la derecha">→</button>
+          </div>
+        </div>
+
+        <!-- Pista 1: Se llena automáticamente con tus productos de js/config.js -->
+        <div class="track-wrapper">
+          <div id="track-forward" class="horizontal-track"></div>
+        </div>
+
+        <!-- Pista 2: Contramovimiento inverso -->
+        <div class="track-wrapper track-wrapper-reverse">
+          <div id="track-reverse" class="horizontal-track reverse-track">
+            <div class="marquee-word">ERGON® ARCHIVE</div>
+            <div class="marquee-word outline">MOVIMIENTO BIDIRECCIONAL</div>
+            <div class="marquee-word">CATÁLOGO DE AUTOR</div>
+            <div class="marquee-word outline">MOCKUP STUDIO</div>
+            <div class="marquee-word">TOTE &amp; APPAREL</div>
+            <div class="marquee-word outline">EDICIÓN 2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VIDEO DESTACADO / FILM DE MARCA -->
+    <section id="featured-video-section" class="featured-video-section" data-reveal>
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="mono-tag">AUDIOVISUAL // REEL DE MARCA</span>
+            <h2 id="featured-video-title" class="section-heading">ERGON <em>Film</em></h2>
+            <p id="featured-video-subtitle" class="section-sub">Proceso creativo, concepto y movimiento de la colección.</p>
+          </div>
+        </div>
+        <div id="featured-video-stage" class="featured-video-stage"></div>
+      </div>
+    </section>
+
+    <!-- 7. ACCESOS DIRECTOS A LAS DEMÁS PÁGINAS -->
+    <section class="page-cards-section" data-reveal>
+      <div class="container">
+        <span class="mono-tag">ARQUITECTURA DEL SITIO // EXPLORAR PÁGINAS</span>
+        <h2 class="section-heading">Continúa en <em>ERGON</em></h2>
+
+        <div class="page-cards-grid">
+          <a href="catalogo.html" class="page-portal-card">
+            <span class="mono-tag">01 // TIENDA</span>
+            <h3>Catálogo de Productos</h3>
+            <p>Explora las categorías ordenadas, mira los videos de cada pieza y agrega productos a tu bolsa de compra.</p>
+            <span class="page-portal-link">IR AL CATÁLOGO →</span>
+          </a>
+
+          <a href="studio.html" class="page-portal-card">
+            <span class="mono-tag">02 // PARA CLIENTES</span>
+            <h3>Mockup Studio</h3>
+            <p>Zona tipo MockupPro donde tus clientes suben sus propios diseños, los acomodan sobre el producto y compran o descargan.</p>
+            <span class="page-portal-link">ABRIR MOCKUP STUDIO →</span>
+          </a>
+
+          <a href="subir.html" class="page-portal-card">
+            <span class="mono-tag">03 // TU PANEL DE MARCA</span>
+            <h3>Subir Mis Mockups</h3>
+            <p>Carga tus propios mockups, videos, precios, logo y animación de carga, y genera el código exacto para tu tienda.</p>
+            <span class="page-portal-link">SUBIR MIS ARCHIVOS →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">ERGON®</div>
+        <p>Diseño objetual, escultura interactiva y estudio de mockups.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio 3D</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="studio.html">Mockup Studio</a>
+        <a href="subir.html">Subir Mis Mockups</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO -->
+  <aside id="cart-drawer" class="side-drawer" aria-label="Bolsa de compras">
+    <div class="drawer-header">
+      <h3>TU BOLSA ERGON</h3>
+      <button type="button" id="close-cart-btn" class="drawer-close">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <strong id="cart-subtotal">$0.00</strong>
+      </div>
+      <button type="button" id="cart-checkout-btn" class="btn-primary btn-full">FINALIZAR COMPRA →</button>
+    </div>
+  </aside>
+
+  <div id="ergon-toast" class="ergon-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/scroll-engine.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/catalog-cart.js"></script>
+  <script>
+    document.getElementById("hero-glb-input")?.addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (f && window.ERGON_3D) window.ERGON_3D.loadFromFile(f);
+    });
+  </script>
+</body>
+</html>

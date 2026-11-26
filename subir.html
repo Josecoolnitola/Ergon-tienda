@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERGON // Subir Mis Mockups y Configurar Marca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- LOADER (PARA PROBAR TU ANIMACIÓN AQUÍ MISMO) -->
+  <div id="ergon-loader" class="ergon-loader is-hidden" role="status" aria-label="Cargando ERGON">
+    <div id="loader-media-slot" class="loader-media-slot"></div>
+    <div id="loader-builtin" class="loader-builtin">
+      <svg class="loader-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="76" class="loader-ring-track" />
+        <circle cx="90" cy="90" r="76" class="loader-ring-arc" />
+        <path d="M58 112 L90 52 L122 112 Z" class="loader-prism" />
+      </svg>
+      <div class="loader-brand">ERGON</div>
+      <div class="loader-sub">ATELIER DE OBJETOS &amp; MOVIMIENTO</div>
+    </div>
+    <div class="loader-footer">
+      <span class="mono-tag">PREVISUALIZANDO PANTALLA DE CARGA</span>
+      <span id="loader-percent" class="loader-percent">00%</span>
+    </div>
+  </div>
+
+  <!-- PORTAL DE INICIO DE SESIÓN -->
+  <section id="auth-gate" class="auth-gate" aria-modal="true" role="dialog" aria-label="Inicio de sesión ERGON">
+    <div class="auth-panel">
+      <div class="auth-panel-art">
+        <span class="mono-tag">ACCESS PORTAL // 2026</span>
+        <h2>ERGON<br /><em>Atelier</em></h2>
+        <p>Panel de administración para tus mockups reales.</p>
+      </div>
+      <div class="auth-panel-form">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="login">INICIAR SESIÓN</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">CREAR CUENTA</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <div id="auth-name-row" class="form-field" style="display: none;">
+            <label for="auth-name">Tu Nombre o Alias</label>
+            <input type="text" id="auth-name" placeholder="Ej: David Studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-email">Correo Electrónico</label>
+            <input type="email" id="auth-email" required placeholder="tu@ergon.studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-password">Contraseña</label>
+            <input type="password" id="auth-password" required placeholder="••••••••" />
+          </div>
+          <p id="auth-error" class="auth-error"></p>
+          <button type="submit" id="auth-submit-btn" class="btn-primary btn-full">ENTRAR AL ARCHIVO</button>
+        </form>
+        <div class="auth-divider"><span>o</span></div>
+        <button type="button" id="auth-guest-btn" class="btn-ghost btn-full">EXPLORAR COMO INVITADO →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVEGACIÓN -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ERGON<span class="brand-reg">®</span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio 3D</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="studio.html">Mockup Studio</a>
+      <a href="subir.html" class="is-active">Subir Mis Mockups</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="user-badge-btn" class="btn-header-ghost">INICIAR SESIÓN</button>
+      <button type="button" id="open-cart-btn" class="btn-cart-pill">BOLSA [<span id="cart-count">0</span>]</button>
+    </div>
+  </header>
+
+  <nav class="mobile-quick-nav">
+    <a href="index.html">Inicio 3D</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="studio.html">Mockup Studio</a>
+    <a href="subir.html">Subir Mockups</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="mono-tag">PANEL DEL CREADOR // TUS ARCHIVOS REALES</span>
+        <h1 class="section-heading" style="margin-top: 10px;">Sube tus <em>Mockups</em></h1>
+        <p class="section-sub">
+          Agrega los mockups que ya tienes en tu computador, asígnales precio, categoría y video para probarlos en <a href="catalogo.html" style="color:var(--accent)">catalogo.html</a>, y copia el código generado para guardarlo permanente en <code>js/config.js</code> antes de subir a Vercel.
+        </p>
+      </div>
+    </section>
+
+    <section class="builder-section">
+      <div class="container builder-grid">
+        <!-- COLUMNA IZQUIERDA: FORMULARIO PARA SUBIR TUS MOCKUPS -->
+        <div class="builder-stack">
+          <form id="builder-product-form" class="creator-card">
+            <h4>1. AGREGAR TU PRODUCTO PARA VENDER</h4>
+            <div class="creator-grid-2">
+              <div class="form-field">
+                <label for="bp-name">Nombre del producto *</label>
+                <input type="text" id="bp-name" required placeholder="Ej: Bolso Tote Negro Ergon" />
+              </div>
+              <div class="form-field">
+                <label for="bp-category">Categoría *</label>
+                <input type="text" id="bp-category" list="bp-cat-list" value="Tote Bags" />
+                <datalist id="bp-cat-list">
+                  <option value="Tote Bags"></option>
+                  <option value="Apparel"></option>
+                  <option value="Edición Limitada"></option>
+                  <option value="Accesorios"></option>
+                </datalist>
+              </div>
+              <div class="form-field">
+                <label for="bp-price">Precio ($) *</label>
+                <input type="number" id="bp-price" step="0.01" min="0" required placeholder="75" />
+              </div>
+              <div class="form-field">
+                <label for="bp-order">Orden (#)</label>
+                <input type="number" id="bp-order" min="1" value="1" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="bp-sizes">Tallas (separadas por coma)</label>
+              <input type="text" id="bp-sizes" value="Única" placeholder="Ej: S, M, L, XL o Única" />
+            </div>
+
+            <div class="form-field">
+              <label for="bp-desc">Descripción</label>
+              <input type="text" id="bp-desc" placeholder="Ej: Lona 480gsm con diseño original ERGON" />
+            </div>
+
+            <div class="creator-grid-2">
+              <div class="form-field">
+                <label for="bp-mockup">Foto de tu Mockup *</label>
+                <input type="file" id="bp-mockup" accept="image/*" required />
+              </div>
+              <div class="form-field">
+                <label for="bp-video">Video del Producto (opcional)</label>
+                <input type="file" id="bp-video" accept="video/*" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">+ AGREGAR A MI CATÁLOGO</button>
+          </form>
+
+          <!-- PRUEBA DE LOGO Y ANIMACIÓN DE CARGA -->
+          <div class="creator-card">
+            <h4>2. PROBAR TU LOGO Y ANIMACIÓN DE CARGA</h4>
+            <div class="form-field">
+              <label for="builder-logo-file">Subir imagen de tu Logo (PNG/SVG)</label>
+              <input type="file" id="builder-logo-file" accept="image/*" />
+            </div>
+            <div class="form-field">
+              <label for="builder-loader-file">Subir Animación de Carga (.mp4, .gif, .svg)</label>
+              <input type="file" id="builder-loader-file" accept="video/*,image/*" />
+            </div>
+            <button type="button" id="builder-test-loader" class="btn-outline btn-full">
+              ↻ PROBAR PANTALLA DE CARGA AHORA
+            </button>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: LISTA Y CÓDIGO GENERADO PARA js/config.js -->
+        <div class="builder-stack">
+          <div class="creator-card">
+            <h4>3. TUS MOCKUPS AGREGADOS</h4>
+            <div id="builder-products-list"></div>
+            <div style="display:flex; gap:10px; margin-top:14px;">
+              <a href="catalogo.html" class="btn-primary btn-full">VER EN EL CATÁLOGO →</a>
+              <button type="button" id="builder-clear-examples" class="btn-outline">LIMPIAR</button>
+            </div>
+          </div>
+
+          <div class="creator-card">
+            <h4>4. CÓDIGO LISTO PARA PEGAR EN js/config.js</h4>
+            <p class="small-muted">
+              1) Copia tus imágenes dentro de <code>assets/mockups/</code> (y videos en <code>assets/videos/</code>).<br />
+              2) Pulsa <strong>Copiar código</strong> y reemplaza la sección <code>products: [...]</code> dentro de <code>js/config.js</code> para que quede permanente en Vercel.
+            </p>
+            <textarea id="builder-generated-code" class="code-output" readonly></textarea>
+            <button type="button" id="builder-copy-code" class="btn-primary btn-full">
+              COPIAR CÓDIGO PARA js/config.js
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">ERGON®</div>
+        <p>Panel de carga y configuración de catálogo.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio 3D</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="studio.html">Mockup Studio</a>
+        <a href="subir.html">Subir Mis Mockups</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO -->
+  <aside id="cart-drawer" class="side-drawer" aria-label="Bolsa de compras">
+    <div class="drawer-header">
+      <h3>TU BOLSA ERGON</h3>
+      <button type="button" id="close-cart-btn" class="drawer-close">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <strong id="cart-subtotal">$0.00</strong>
+      </div>
+      <button type="button" id="cart-checkout-btn" class="btn-primary btn-full">FINALIZAR COMPRA →</button>
+    </div>
+  </aside>
+
+  <div id="ergon-toast" class="ergon-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/scroll-engine.js"></script>
+  <script src="js/catalog-cart.js"></script>
+</body>
+</html>
